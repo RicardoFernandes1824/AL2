@@ -32,14 +32,14 @@ public class Main {
                 case 3:
                     runComplexCase();
                     break;
-                case 4:
+                case 0:
                     System.out.println("Exiting program...");
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
 
-        } while (option != 4);
+        } while (option != 0);
 
         scanner.close();
     }
@@ -75,26 +75,50 @@ public class Main {
         Category programming = new Category("Programming");
         Category java = new Category("Java");
         Category python = new Category("Python");
+        Category databases = new Category("Databases");
+
+        Category fiction = new Category("Fiction");
+        Category action = new Category("Action");
 
         programming.addSubcategory(java);
         programming.addSubcategory(python);
+        programming.addSubcategory(databases);
+
+        fiction.addSubcategory(action);
 
         library.addCategory(programming);
+        library.addCategory(fiction);
 
-        library.addBook(new Book("001", "Java Basics", "A", 2000), java);
-        library.addBook(new Book("002", "Advanced Java", "B", 2005), java);
-        library.addBook(new Book("003", "Python Intro", "C", 2010), python);
+        library.addBook(new Book("001", "Java Basics", "Author A", 2000), java);
+        library.addBook(new Book("002", "Advanced Java", "Author B", 2005), java);
+        library.addBook(new Book("003", "Python Intro", "Author C", 2010), python);
+        library.addBook(new Book("004", "Python Advanced", "Author D", 2015), python);
+        library.addBook(new Book("005", "SQL Basics", "Author E", 2012), databases);
+        library.addBook(new Book("006", "Advanced SQL", "Author F", 2018), databases);
+        library.addBook(new Book("007", "Action Story", "Author G", 2001), action);
+        library.addBook(new Book("008", "Another Action Book", "Author H", 2003), action);
 
-        // SORT
+        // Sort books in Java category
         java.sortBooksByTitle();
-        System.out.println("Sorted Java books:");
+        System.out.println("\nSorted Java books:");
         java.listBooks();
 
-        // ITERATOR used on listBooks()
+        //  Standard recursive search (returns only the book)
+        Book found = programming.findBookByTitle("SQL Basics");
+        System.out.println("\nSearch result (simple): " +
+                (found != null ? found.getTitle() : "Not found"));
 
-        System.out.println("Number of books in this category using the recursive method: " + programming.countBooks());
+        //  Recursive search with full path
+        String path = programming.findBookWithPath("SQL Basics", "");
+        System.out.println("Search result (with path): " +
+                (path != null ? path : "Not found"));
 
-        System.out.println("Number of books in this category using the iterative method: " + programming.countBooksIterative());
+        //  Book count per category
+        System.out.println("\n--- Book count by category ---");
+        System.out.println("Programming: " + programming.countBooks());
+        System.out.println("Java: " + java.countBooks());
+        System.out.println("Python: " + python.countBooks());
+        System.out.println("Databases: " + databases.countBooks());
     }
 
     public static void runComplexCase() {

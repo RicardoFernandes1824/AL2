@@ -96,4 +96,31 @@ public class Category {
             System.out.println(b.getTitle());
         }
     }
+
+    public String findBookWithPath(String title, String path) {
+
+        // Build the current path
+        String currentPath = path.isEmpty() ? this.name : path + " → " + this.name;
+
+        // 1. Search for the book in the current category
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                // If found, return the full path including the book title
+                return currentPath + " → " + book.getTitle();
+            }
+        }
+
+        // 2. Recursively search in all subcategories
+        for (Category subcategory : subcategories) {
+            String result = subcategory.findBookWithPath(title, currentPath);
+
+            // If the book was found in a subcategory, return the result
+            if (result != null) {
+                return result;
+            }
+        }
+
+        // 3. Return null if the book is not found in this branch
+        return null;
+    }
 }

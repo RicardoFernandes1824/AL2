@@ -2,20 +2,20 @@
 
 ## 📌 Project Overview
 
-This project implements a library management system in Java, designed to demonstrate the use of collections, recursion, and structured problem-solving.
+This project implements a library management system in Java, focusing on the use of collections, recursion, and structured problem-solving.
 
-The system models a hierarchical structure where categories may contain books and subcategories, allowing recursive operations over nested data.
+The system models a hierarchical structure where categories can contain both books and subcategories, allowing recursive traversal and operations over nested data.
 
 ---
 
 ## 🎯 Objectives
 
-The main goals of this project are:
+The main objectives of this project are:
 
-- To apply Java collections in a real-world scenario
-- To implement recursive algorithms over hierarchical data structures
-- To compare recursive and iterative approaches
-- To enforce data validation and additional constraints
+- Apply Java collections in a practical scenario
+- Implement recursive algorithms over hierarchical data
+- Compare recursive and iterative approaches
+- Enforce data validation and integrity rules
 
 ---
 
@@ -25,7 +25,7 @@ The system is composed of three main classes:
 
 ### 📖 Book
 
-Represents a book entity with the following attributes:
+Represents a book with the following attributes:
 
 - ISBN (unique identifier)
 - Title
@@ -33,52 +33,53 @@ Represents a book entity with the following attributes:
 - Year
 
 #### Responsibilities:
-- Store book-related data
-- Validate input values (e.g., year must be positive)
+- Store book information
+- Validate input data (e.g., year must be positive)
 
 ---
 
 ### 📂 Category
 
-Represents a hierarchical category that may contain:
+Represents a category that can contain:
 
-- A collection of books
-- A collection of subcategories (recursive structure)
+- A list of books
+- A list of subcategories (recursive structure)
 
 #### Responsibilities:
 - Manage books and subcategories
-- Support recursive operations
-- Provide collection manipulation features
+- Perform recursive operations
+- Provide sorting and iteration capabilities
 
 ---
 
 ### 🏛️ Library
 
-Represents the overall system and acts as a controller.
+Represents the overall system.
 
 #### Responsibilities:
-- Manage top-level categories
-- Enforce uniqueness of books using ISBN validation
-- Coordinate operations between categories
+- Manage categories
+- Prevent duplicate books using ISBN validation
+- Coordinate book insertion into categories
 
 ---
 
 ## 📦 Collections Used
 
-The system uses the following Java collections:
-
 | Collection | Purpose |
 |----------|--------|
 | `ArrayList` | Store books and categories |
-| `HashSet` | Ensure uniqueness of ISBN values |
+| `HashSet` | Ensure unique ISBNs |
 
 ---
 
 ## ⚙️ Collection Techniques
 
 ### 🔹 Sorting
-Books are sorted alphabetically by title using:
+Books are sorted by title using:
+
 `Collections.sort(...)`
+
+---
 
 ### 🔹 Iteration
 Books are traversed using an `Iterator`.
@@ -88,54 +89,158 @@ Books are traversed using an `Iterator`.
 ## 🔁 Recursive Functionality
 
 ### 🔍 1. Recursive Search
+
 `findBookByTitle(String title)`
 
-Recursively traverses categories and subcategories to locate a book.
+Searches for a book by recursively traversing categories and subcategories.
 
 ---
 
-### 🔢 2. Recursive Counting
+### 🔍 2. Extended Recursive Search (Path Tracking)
+
+`findBookWithPath(String title, String path)`
+
+#### Description:
+This method extends the recursive search by returning not only the book, but also the full path within the category hierarchy.
+
+#### Example:
+Programming → Databases → SQL Basics
+
+#### Purpose:
+- Demonstrates advanced recursion
+- Improves result interpretation
+- Shows traversal path through the structure
+
+---
+
+### 🔢 3. Recursive Counting
+
 `countBooks()`
 
-Calculates total books including subcategories.
+Counts all books in a category, including its subcategories.
 
 ---
 
 ## 🔄 Recursive vs Iterative Approach
 
-`countBooksIterative()` uses a stack.
+`countBooksIterative()`
+
+### Comparison
+
+| Aspect | Recursive | Iterative |
+|------|----------|----------|
+| Approach | Natural for hierarchical structures | Uses explicit control |
+| Readability | High | Moderate |
+| Mechanism | Function calls | Stack-based traversal |
 
 ### Conclusion
-Recursive is more natural for hierarchical data.
+
+The recursive approach is more suitable due to the hierarchical structure of categories.  
+The iterative approach achieves the same result but requires additional data structures.
 
 ---
 
-## ✅ Additional Rules
+## ✅ Additional Rules Implemented
 
-- Prevent duplicate ISBNs
-- Compare recursive vs iterative approaches
+### 🔹 Prevent Duplicate Books
+- ISBNs are stored in a `HashSet`
+- Duplicate ISBNs are not allowed
+
+---
+
+### 🔹 Comparison of Recursive and Iterative Approaches
+- Both methods solve the same problem
+- Results are conceptually compared
+- Demonstrates understanding of algorithm design
 
 ---
 
 ## 🧪 Test Scenarios
 
-### 🔹 Simple Case
-Basic structure and operations.
-
-### 🔹 Medium Case
-More categories, sorting, recursion.
-
-### 🔹 Complex Case
-Edge cases (duplicates, invalid data, empty categories)
+The system includes a menu-driven interface with three scenarios:
 
 ---
 
-## ▶️ Execution
+### 🔹 Simple Case
 
-Run `Main` class and choose scenario.
+#### Description:
+Minimal structure demonstrating core functionality.
+
+#### Includes:
+- 1 main category
+- 1 subcategory
+- 2 books
+
+#### Demonstrates:
+- Adding books
+- Recursive search
+- Recursive counting
+
+---
+
+### 🔹 Medium Case
+
+#### Description:
+A more realistic and complex structure.
+
+#### Includes:
+- Multiple categories and subcategories
+- 8 books distributed across categories
+
+#### Demonstrates:
+- Recursive traversal
+- Extended recursive search with path tracking
+- Sorting using `Collections.sort()`
+- Iteration using `Iterator`
+- Counting books at different levels
+
+---
+
+### 🔹 Complex Case
+
+#### Description:
+Focuses on edge cases and system robustness.
+
+#### Includes:
+- Attempt to add duplicate ISBNs
+- Empty category handling
+- Invalid data (e.g., negative year)
+
+#### Demonstrates:
+- Exception handling
+- Data validation
+- System stability
+
+---
+
+## ▶️ Execution Instructions
+
+1. Open the project in IntelliJ IDEA
+2. Ensure `src/main/java` is marked as **Sources Root**
+3. Run the `Main` class:
+
+`public static void main(String[] args)`
+
+4. Choose a scenario from the menu
+
+---
+
+## 💡 Design Considerations
+
+- The hierarchical structure naturally supports recursion
+- Validation is handled at different levels (Book and Library)
+- Collections were selected based on efficiency and purpose
+- The recursive search was extended with path tracking to improve usability
 
 ---
 
 ## 📌 Conclusion
 
-Demonstrates collections, recursion, validation and structured design.
+This project demonstrates:
+
+- Effective use of Java collections
+- Recursive problem-solving in hierarchical structures
+- Comparison between different algorithmic approaches
+- Proper validation and handling of edge cases
+
+The solution is modular, scalable, and aligned with the assignment requirements.

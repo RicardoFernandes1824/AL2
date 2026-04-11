@@ -1,12 +1,25 @@
 package org.example.Model;
 
-
+/**
+ * Classe que representa um livro na biblioteca.
+ * 
+ * Cada livro possui um identificador único (ISBN), título, autor e ano de publicação.
+ * A classe valida os dados inseridos para garantir integridade dos dados.
+ */
 public class Book {
-    private String isbn;
-    private String title;
-    private String author;
-    private int year;
+    private String isbn;      // Identificador único do livro
+    private String title;      // Título do livro
+    private String author;     // Autor do livro
+    private int year;          // Ano de publicação do livro
 
+    /**
+     * Construtor que cria um novo livro com validação de dados.
+     * 
+     * @param isbn Identificador único do livro (não pode ser nulo ou vazio)
+     * @param title Título do livro
+     * @param author Autor do livro
+     * @param year Ano de publicação (deve ser positivo)
+     */
     public Book(String isbn, String title, String author, int year) {
         setIsbn(isbn);
         setTitle(title);

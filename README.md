@@ -1,246 +1,294 @@
-# 📚 Library Management System
+# 📚 Sistema de Gestão de Biblioteca
 
-## 📌 Project Overview
+## 📌 Descrição Geral do Projecto
 
-This project implements a library management system in Java, focusing on the use of collections, recursion, and structured problem-solving.
+Este projecto, criado por Ricardo Fernandes nº32104, Rui Araújo nº30118 e Gonçalo Martins nº32126, implementa um sistema de gestão de biblioteca em Java, focando na utilização de colecções, recursão e resolução estruturada de problemas.
 
-The system models a hierarchical structure where categories can contain both books and subcategories, allowing recursive traversal and operations over nested data.
-
----
-
-## 🎯 Objectives
-
-The main objectives of this project are:
-
-- Apply Java collections in a practical scenario
-- Implement recursive algorithms over hierarchical data
-- Compare recursive and iterative approaches
-- Enforce data validation and integrity rules
+O sistema modela uma estrutura hierárquica onde as categorias podem conter livros e subcategorias, permitindo traversal recursivo e operações sobre dados aninhados.
 
 ---
 
-## 🧱 System Architecture
+## 🎯 Objectivos
 
-The system is composed of three main classes:
+Os objectivos principais deste projecto são:
 
-### 📖 Book
-
-Represents a book with the following attributes:
-
-- ISBN (unique identifier)
-- Title
-- Author
-- Year
-
-#### Responsibilities:
-- Store book information
-- Validate input data (e.g., year must be positive)
+- Aplicar colecções Java num cenário prático
+- Implementar algoritmos recursivos sobre dados hierárquicos
+- Comparar abordagens recursiva e iterativa
+- Garantir validação de dados e regras de integridade
 
 ---
 
-### 📂 Category
+## 🧱 Arquitetura do Sistema
 
-Represents a category that can contain:
+O sistema é composto por três classes principais:
 
-- A list of books
-- A list of subcategories (recursive structure)
+### 📖 Livro
 
-#### Responsibilities:
-- Manage books and subcategories
-- Perform recursive operations
-- Provide sorting and iteration capabilities
+Representa um livro com os seguintes atributos:
 
----
+- ISBN (identificador único)
+- Título
+- Autor
+- Ano
 
-### 🏛️ Library
-
-Represents the overall system.
-
-#### Responsibilities:
-- Manage categories
-- Prevent duplicate books using ISBN validation
-- Coordinate book insertion into categories
+#### Responsabilidades:
+- Armazenar informações do livro
+- Validar dados de entrada (ex: ano deve ser positivo)
 
 ---
 
-## 📦 Collections Used
+### 📂 Categoria
 
-| Collection | Purpose |
-|----------|--------|
-| `ArrayList` | Store books and categories |
-| `HashSet` | Ensure unique ISBNs |
+Representa uma categoria que pode conter:
+
+- Uma lista de livros
+- Uma lista de subcategorias (estrutura recursiva)
+
+#### Responsabilidades:
+- Gerir livros e subcategorias
+- Realizar operações recursivas
+- Fornecer capacidades de ordenação e iteração
 
 ---
 
-## ⚙️ Collection Techniques
+### 🏛️ Biblioteca
 
-### 🔹 Sorting
-Books are sorted by title using:
+Representa o sistema geral.
+
+#### Responsabilidades:
+- Gerir categorias
+- Prevenir livros duplicados usando validação ISBN
+- Coordenar inserção de livros em categorias
+
+---
+
+## 📦 Colecções Utilizadas
+
+| Colecção | Propósito |
+|----------|---------|
+| `ArrayList` | Armazenar livros e categorias |
+| `HashSet` | Garantir ISBNs únicos |
+
+---
+
+## ⚙️ Técnicas de Colecções
+
+### 🔹 Ordenação
+Os livros são ordenados por título utilizando:
 
 `Collections.sort(...)`
 
 ---
 
-### 🔹 Iteration
-Books are traversed using an `Iterator`.
+### 🔹 Iteração
+Os livros são percorridos usando um `Iterator`.
 
 ---
 
-## 🔁 Recursive Functionality
+## 🔁 Funcionalidade Recursiva
 
-### 🔍 1. Recursive Search
+### 🔍 1. Pesquisa Recursiva
 
 `findBookByTitle(String title)`
 
-Searches for a book by recursively traversing categories and subcategories.
+Pesquisa um livro percorrendo recursivamente categorias e subcategorias.
 
 ---
 
-### 🔍 2. Extended Recursive Search (Path Tracking)
+### 🔍 2. Pesquisa Recursiva Estendida (Rastreamento de Caminho)
 
 `findBookWithPath(String title, String path)`
 
-#### Description:
-This method extends the recursive search by returning not only the book, but also the full path within the category hierarchy.
+#### Descrição:
+Este método estende a pesquisa recursiva retornando não apenas o livro, mas também o caminho completo na hierarquia de categorias.
 
-#### Example:
-Programming → Databases → SQL Basics
+#### Exemplo:
+Programação → Bases de Dados → SQL Básico
 
-#### Purpose:
-- Demonstrates advanced recursion
-- Improves result interpretation
-- Shows traversal path through the structure
+#### Propósito:
+- Demonstra recursão avançada
+- Melhora interpretação de resultados
+- Mostra o caminho de traversal através da estrutura
 
 ---
 
-### 🔢 3. Recursive Counting
+### 🔢 3. Contagem Recursiva
 
 `countBooks()`
 
-Counts all books in a category, including its subcategories.
+Conta todos os livros numa categoria, incluindo subcategorias.
 
 ---
 
-## 🔄 Recursive vs Iterative Approach
+## 🔄 Abordagem Recursiva vs Iterativa
 
 `countBooksIterative()`
 
-### Comparison
+### Comparação
 
-| Aspect | Recursive | Iterative |
-|------|----------|----------|
-| Approach | Natural for hierarchical structures | Uses explicit control |
-| Readability | High | Moderate |
-| Mechanism | Function calls | Stack-based traversal |
+| Aspecto | Recursiva | Iterativa |
+|--------|-----------|-----------|
+| Abordagem | Natural para estruturas hierárquicas | Usa controlo explícito |
+| Legibilidade | Elevada | Moderada |
+| Mecanismo | Chamadas de função | Traversal baseado em stack |
 
-### Conclusion
+### Comparação de Desempenho com Medição de Tempo
 
-The recursive approach is more suitable due to the hierarchical structure of categories.  
-The iterative approach achieves the same result but requires additional data structures.
+No **Caso Médio**, ambos os métodos são executados e o seu desempenho é medido:
 
----
+- **Tempo de Execução**: Usa `System.nanoTime()` para medir nanosegundos
+- **Validação de Resultados**: Confirma que ambos os métodos retornam resultados idênticos
+- **Métricas de Desempenho**: Calcula e exibe:
+  - Tempo de execução da abordagem recursiva (em nanosegundos)
+  - Tempo de execução da abordagem iterativa (em nanosegundos)
+  - Diferença de tempo entre as abordagens
+  - Qual método é mais rápido
 
-## ✅ Additional Rules Implemented
+#### Exemplo de Output:
+```
+--- COMPARAÇÃO RECURSIVA vs ITERATIVA (Desempenho) ---
+Resultado recursivo: 6 (Tempo: 6600  ns)
+Resultado iterativo: 6 (Tempo: 25000 ns)
+Resultados coincidem: verdadeiro
+Diferença: 18400 ns
+Método mais rápido: RECURSIVO
+```
 
-### 🔹 Prevent Duplicate Books
-- ISBNs are stored in a `HashSet`
-- Duplicate ISBNs are not allowed
+### Conclusão
 
----
-
-### 🔹 Comparison of Recursive and Iterative Approaches
-- Both methods solve the same problem
-- Results are conceptually compared
-- Demonstrates understanding of algorithm design
-
----
-
-## 🧪 Test Scenarios
-
-The system includes a menu-driven interface with three scenarios:
-
----
-
-### 🔹 Simple Case
-
-#### Description:
-Minimal structure demonstrating core functionality.
-
-#### Includes:
-- 1 main category
-- 1 subcategory
-- 2 books
-
-#### Demonstrates:
-- Adding books
-- Recursive search
-- Recursive counting
+A abordagem recursiva é mais adequada devido à estrutura hierárquica de categorias.  
+A abordagem iterativa alcança o mesmo resultado mas requer estruturas de dados adicionais.
+Para colecções a abordagem recursiva apresenta ter um desempenho melhor.
 
 ---
 
-### 🔹 Medium Case
+## ✅ Regras Adicionais Implementadas
 
-#### Description:
-A more realistic and complex structure.
-
-#### Includes:
-- Multiple categories and subcategories
-- 8 books distributed across categories
-
-#### Demonstrates:
-- Recursive traversal
-- Extended recursive search with path tracking
-- Sorting using `Collections.sort()`
-- Iteration using `Iterator`
-- Counting books at different levels
+### 🔹 Prevenir Livros Duplicados
+- ISBNs são armazenados num `HashSet`
+- ISBNs duplicados não são permitidos
 
 ---
 
-### 🔹 Complex Case
-
-#### Description:
-Focuses on edge cases and system robustness.
-
-#### Includes:
-- Attempt to add duplicate ISBNs
-- Empty category handling
-- Invalid data (e.g., negative year)
-
-#### Demonstrates:
-- Exception handling
-- Data validation
-- System stability
+### 🔹 Comparação de Abordagens Recursiva e Iterativa
+- Ambos os métodos resolvem o mesmo problema
+- Resultados são comparados conceptualmente
+- Demonstra compreensão de design de algoritmos
 
 ---
 
-## ▶️ Execution Instructions
+## ▶️ Instruções de Execução
 
-1. Open the project in IntelliJ IDEA
-2. Ensure `src/main/java` is marked as **Sources Root**
-3. Run the `Main` class:
+1. Abra o projecto no IntelliJ IDEA
+2. Certifique-se que `src/main/java` está marcado como **Sources Root**
+3. Execute a classe `Main`:
 
 `public static void main(String[] args)`
 
-4. Choose a scenario from the menu
+4. Escolha um cenário do menu
 
 ---
 
-## 💡 Design Considerations
+## 📊 Fluxo do Programa
 
-- The hierarchical structure naturally supports recursion
-- Validation is handled at different levels (Book and Library)
-- Collections were selected based on efficiency and purpose
-- The recursive search was extended with path tracking to improve usability
+O programa utiliza um **loop de menu interactivo** que permite ao utilizador seleccionar diferentes cenários:
+
+```
+Escolha um cenário de teste:
+1 - Caso simples
+2 - Caso médio
+3 - Caso complexo
+4 - Sair
+Opção: [insira aqui]
+```
+
+**Fluxo:**
+1. O programa exibe o menu
+2. O utilizador selecciona uma opção (1, 2, 3 ou 4)
+3. Se 1-3: O cenário seleccionado é executado (ver secção Cenários de Teste abaixo para detalhes)
+4. Se 4: O programa encerra
+5. O loop continua até o utilizador seleccionar opção 4
+
+O programa é executado na consola e requer input de teclado para navegar entre cenários.
 
 ---
 
-## 📌 Conclusion
+## 🧪 Cenários de Teste
 
-This project demonstrates:
+O sistema inclui uma interface orientada por menu com três cenários:
 
-- Effective use of Java collections
-- Recursive problem-solving in hierarchical structures
-- Comparison between different algorithmic approaches
-- Proper validation and handling of edge cases
+---
 
-The solution is modular, scalable, and aligned with the assignment requirements.
+### 🔹 Caso Simples
+
+#### Descrição:
+Estrutura mínima demonstrando funcionalidade central.
+
+#### Inclui:
+- 1 categoria principal
+- 1 subcategoria
+- 2 livros
+
+#### Demonstra:
+- Adicionar livros
+- Pesquisa recursiva
+- Contagem recursiva
+
+---
+
+### 🔹 Caso Médio
+
+#### Descrição:
+Uma estrutura mais realista e complexa.
+
+#### Inclui:
+- Múltiplas categorias e subcategorias
+- 8 livros distribuídos por categorias
+
+#### Demonstra:
+- Traversal recursivo
+- Pesquisa recursiva estendida com rastreamento de caminho
+- Ordenação utilizando `Collections.sort()`
+- Iteração utilizando `Iterator`
+- Contagem de livros em diferentes níveis
+- **Comparação de desempenho entre abordagens recursiva e iterativa com métricas de tempo**
+
+---
+
+### 🔹 Caso Complexo
+
+#### Descrição:
+Focar em casos extremos e robustez do sistema.
+
+#### Inclui:
+- Tentativa de adicionar ISBNs duplicados
+- Tratamento de categorias vazias
+- Dados inválidos (ex: ano negativo)
+
+#### Demonstra:
+- Tratamento de excepções
+- Validação de dados
+- Estabilidade do sistema
+
+---
+
+## 💡 Considerações de Design
+
+- A estrutura hierárquica apoia naturalmente recursão
+- Validação é tratada em diferentes níveis (Livro e Biblioteca)
+- Colecções foram seleccionadas com base em eficiência e propósito
+- A pesquisa recursiva foi estendida com rastreamento de caminho para melhorar usabilidade
+
+---
+
+## 📌 Conclusão
+
+Este projecto demonstra:
+
+- Uso efectivo de colecções Java
+- Resolução de problemas recursivos em estruturas hierárquicas
+- Comparação entre diferentes abordagens algorítmicas
+- Validação apropriada e tratamento de casos extremos
+
+A solução é modular, escalável e alinhada com os requisitos de atribuição.
